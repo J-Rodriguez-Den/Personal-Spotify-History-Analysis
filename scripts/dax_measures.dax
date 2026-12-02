@@ -1,0 +1,9 @@
+// Core Listening Volume Metrics that is displayed from the milliseconds
+Total Hours Listened = SUM('2026 Video'[milliseconds played]) / 3600000
+
+Total Minutes Listened = SUM('2026 Video'[milliseconds played]) / 60000
+
+Total Tracks Played = COUNTROWS('2026 Video')
+
+// Data Validation Measure: Cross-checking 2025 source tables against appended totals
+Hours Check = (SUM('2025 Audio'[ms_played]) + SUM('2025 Audio1'[ms_played])+ SUM('2025 Video'[ms_played])) / 3600000
